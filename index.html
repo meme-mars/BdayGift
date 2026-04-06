@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Birthday Letter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f8dddd;
+    overflow-x:hidden;
+    min-height:100vh;
+    color:#6b0f1a;
+    padding:16px;
+}
+
+.floating{
+    position:fixed;
+    top:-60px;
+    z-index:0;
+    opacity:.7;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:0;
+    }
+    20%{opacity:.75;}
+    to{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:430px;
+    margin:0 auto;
+    padding:0 8px;
+}
+
+.card{
+    background:#fff;
+    border-radius:24px;
+    padding:22px 18px;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+    text-align:center;
+    margin-bottom:16px;
+}
+
+.hidden{
+    display:none;
+}
+
+h1{
+    font-size:1.8rem;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:1.2rem;
+    margin-bottom:12px;
+}
+
+p{
+    line-height:1.6;
+    font-size:0.95rem;
+}
+
+button{
+    width:100%;
+    margin-top:18px;
+    border:none;
+    border-radius:999px;
+    padding:14px;
+    background:#d9b2c7;
+    color:#6b0f1a;
+    font-size:0.95rem;
+    font-weight:700;
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+input, select{
+    width:100%;
+    margin-top:12px;
+    border:2px solid #f0d5e1;
+    border-radius:14px;
+    padding:12px;
+    font-size:0.95rem;
+    text-align:center;
+    background:#fff8fb;
+}
+
+.unlock-icon{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.date-text{
+    font-size:1.1rem;
+    font-weight:700;
+    color:#c57ba0;
+    margin-bottom:8px;
+}
+
+.surprise-title{
+    font-size:1.6rem;
+    margin-bottom:12px;
+}
+
+.cake-wrap{
+    width:180px;
+    margin:22px auto 14px;
+}
+
+.candles{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:-2px;
+}
+
+.candle{
+    width:10px;
+    height:36px;
+    border-radius:6px;
+    position:relative;
+    background:repeating-linear-gradient(45deg,#fff,#fff 5px,#f5bfd3 5px,#f5bfd3 10px);
+    opacity:0;
+}
+
+.wick{
+    position:absolute;
+    width:2px;
+    height:6px;
+    background:#333;
+    top:-5px;
+    left:4px;
+}
+
+.flame{
+    position:absolute;
+    top:-20px;
+    left:-1px;
+    width:12px;
+    height:16px;
+    background:radial-gradient(circle at 50% 65%, #fff8b5 0%, #ffd659 45%, #ff9c00 100%);
+    border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+    box-shadow:0 0 12px rgba(255,190,0,.8);
+    opacity:0;
+    animation:flicker .8s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:scale(1) rotate(-2deg);} 
+    to{transform:scale(1.08) rotate(2deg);} 
+}
+
+.layer{margin:auto;position:relative;border-radius:18px;}
+.layer::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;
+    width:100%;height:12px;
+    border-radius:18px 18px 12px 12px;
+    background:rgba(255,255,255,.7);
+}
+.layer1{width:180px;height:50px;background:#c9b0ff;}
+.layer2{width:140px;height:42px;background:#f4b5d2;margin-top:-4px;}
+.layer3{width:100px;height:36px;background:#fff;margin-top:-4px;}
+
+.section-box{
+    background:#fff4f6;
+    border-radius:22px;
+    padding:16px;
+    margin-top:16px;
+    text-align:left;
+    border:2px solid #f1d2df;
+}
+
+.story-box,
+.reason-box{
+    border-radius:14px;
+    padding:14px;
+    margin-top:12px;
+}
+
+.story-box:nth-of-type(1){background:#ffd9d9;}
+.story-box:nth-of-type(2){background:#ffe8cc;}
+.story-box:nth-of-type(3){background:#fff4b8;}
+.story-box:nth-of-type(4){background:#dff7df;}
+
+.reason-box:nth-of-type(1){background:#ffd6e7;}
+.reason-box:nth-of-type(2){background:#e3d7ff;}
+.reason-box:nth-of-type(3){background:#d9f3ff;}
+.reason-box:nth-of-type(4){background:#ffe4d1;}
+
+.story-box strong,
+.reason-box strong{
+    display:block;
+    margin-bottom:4px;
+    font-size:1rem;
+}
+
+.timer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-top:14px;
+}
+
+.timer-box{
+    background:#fff;
+    border-radius:16px;
+    padding:12px 6px;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+.timer-box div:first-child{
+    font-size:1.3rem;
+    font-weight:700;
+}
+
+.timer-label{
+    font-size:.65rem;
+    color:#666;
+    letter-spacing:1px;
+}
+
+.letter-card{
+    background:linear-gradient(180deg,#fff,#fff8f1);
+    border-radius:24px;
+    padding:20px;
+    border:3px solid #ffd6ea;
+}
+
+.rainbow-title{
+    font-size:2rem;
+    font-weight:700;
+    font-style:italic;
+    font-family:'Brush Script MT', 'Lucida Handwriting', cursive;
+    margin-bottom:16px;
+    background:linear-gradient(90deg,#ff4d6d,#ff9f1c,#ffe66d,#6ddf6d,#4dabf7,#845ef7,#ff66c4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    letter-spacing:1px;
+}
+
+.letter{
+    text-align:left;
+    background:#fff;
+    border-radius:16px;
+    padding:16px;
+    line-height:1.6;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+    font-size:0.9rem;
+}
+
+/* Responsive tweaks for iPhone 17 */
+@media screen and (max-width:430px){
+    .container{
+        padding:0 6px;
+    }
+
+    .card{
+        padding:18px 14px;
+    }
+
+    h1{
+        font-size:1.6rem;
+    }
+
+    h2{
+        font-size:1.1rem;
+    }
+
+    button{
+        font-size:0.9rem;
+        padding:12px;
+    }
+
+    .cake-wrap{
+        width:160px;
+    }
+
+    .layer1, .layer2, .layer3{
+        width:100%;
+    }
+
+    .letter-card{
+        padding:16px;
+    }
+
+    .rainbow-title{
+        font-size:1.8rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LOCK SECTION -->
+    <div class="card" id="lockSection">
+        <div class="date-text">7th April</div>
+        <div class="unlock-icon">🔒</div>
+        <div class="surprise-title">🎂 Special Surprise 🎂</div>
+        <p>Enter your birthdate to unlock your gift</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+            <select id="birthDay">
+                <option value="">Day</option>
+            </select>
+            <select id="birthMonth">
+                <option value="">Month</option>
+                <option>January</option>
+                <option>February</option>
+                <option>March</option>
+                <option>April</option>
+                <option>May</option>
+                <option>June</option>
+                <option>July</option>
+                <option>August</option>
+                <option>September</option>
+                <option>October</option>
+                <option>November</option>
+                <option>December</option>
+            </select>
+        </div>
+        <button id="unlockBtn">Unlock My Gift</button>
+    </div>
+
+    <!-- CAKE SECTION -->
+    <div class="card hidden" id="cakeSection">
+        <h1>Happy Birthday my big boy 🤍</h1>
+        <p>Make a wish before you blow the candles</p>
+
+        <div class="cake-wrap">
+            <div class="candles">
+                <div class="candle"><div class="wick"></div><div class="flame"></div></div>
+                <div class="candle"><div class="wick"></div><div class="flame"></div></div>
+                <div class="candle"><div class="wick"></div><div class="flame"></div></div>
+                <div class="candle"><div class="wick"></div><div class="flame"></div></div>
+            </div>
+
+            <div class="layer layer3"></div>
+            <div class="layer layer2"></div>
+            <div class="layer layer1"></div>
+        </div>
+
+        <audio id="song">
+            <source src="happybirthday.mp3.mov" type="audio/mp3">
+        </audio>
+        <button id="blowBtn">Blow the Candles</button>
+    </div>
+
+    <!-- STORY SECTION -->
+    <div class="card hidden" id="storySection">
+        <div class="section-box" style="background:#d96565;border-color:#b54d4d;color:#111;">
+            <h2 style="color:#111;">Our Love Story</h2>
+
+            <div class="story-box">
+                <strong>How We Met</strong>
+                we met in alfie's and you were sitting next to me and in that moment i knew there was something special about you and i couldn't let you go until i got to know you.
+            </div>
+
+            <div class="story-box">
+                <strong>Our First Conversation</strong>
+                We talked about each other's interests and where we were from and how we had so many things in common starting from our music and fashion taste.
+            </div>
+
+            <div class="story-box">
+                <strong>The Moment I Knew</strong>
+                i was talking to my friends and i realized I treated you differently than anyone else, you always felt so safe to me, i gave you parts of me i would never give to anyone else and then i knew i fell in love for the first time .
+            </div>
+
+            <div class="story-box">
+                <strong>Us Now</strong>
+                We aren't as close as we used to be but i'll always love you the same and i can't imagine loving anyone else differently.
+            </div>
+        </div>
+
+        <div class="section-box" style="background:#f3c3d7;border-color:#e0a9c2;">
+            <h2>Since We Met</h2>
+            <div class="timer-grid">
+                <div class="timer-box">
+                    <div id="days">0</div>
+                    <div class="timer-label">DAYS</div>
+                </div>
+                <div class="timer-box">
+                    <div id="hours">0</div>
+                    <div class="timer-label">HOURS</div>
+                </div>
+                <div class="timer-box">
+                    <div id="minutes">0</div>
+                    <div class="timer-label">MINUTES</div>
+                </div>
+                <div class="timer-box">
+                    <div id="seconds">0</div>
+                    <div class="timer-label">SECONDS</div>
+                </div>
+            </div>
+
+            <p style="margin-top:18px;text-align:center;">Every second since 16 March 2023 has meant everything to me ♡</p>
+        </div>
+
+        <div class="section-box" style="background:#f8ddea;border-color:#efc7da;">
+            <h2>Reasons Why I Love You</h2>
+
+            <div class="reason-box">
+                <strong>Your Smile</strong>
+                Your smile can make even the worst day feel perfect.
+            </div>
+
+            <div class="reason-box">
+                <strong>The Way You Care</strong>
+                You always make everyone around you feel loved and important.
+                You made me love so much about myself that i never thought i would.
+            </div>
+
+            <div class="reason-box">
+                <strong>You Make Me Feel Safe</strong>
+                No matter what happens, I always feel safe with you.
+            </div>
+
+            <div class="reason-box">
+                <strong>Everything About You</strong>
+                I love every little thing about you, exactly as you are.
+                From the way you piss me off to the way you make me laugh.
+            </div>
+        </div>
+
+        <button id="letterBtn">Open the Letter</button>
+    </div>
+
+    <!-- LETTER SECTION -->
+    <div class="card hidden" id="letterSection">
+        <div id="cardFront" class="letter-card" style="cursor:pointer;background:transparent;border:none;box-shadow:none;padding:0;">
+            <div style="display:flex;min-height:500px;width:100%;border-radius:28px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.15);">
+                <div style="flex:1.5;background:linear-gradient(135deg,#ffd6e7,#ffe8f1);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;border-right:2px solid rgba(255,255,255,.6);">
+                    <div style="font-size:3rem;margin-bottom:16px;">🎂</div>
+                    <div class="rainbow-title" style="font-size:2rem;background:none;color:#000;-webkit-text-fill-color:initial;">Happy Birthday Aboudi</div>
+                    <p style="text-align:center;color:#6b0f1a;font-size:1rem;">Tap to open your special card ♡</p>
+                </div>
+                <div style="flex:1;background:#fff8fb;display:flex;justify-content:center;align-items:center;padding:20px;">
+                    <div style="width:100%;height:100%;border:2px dashed #e8bfd2;border-radius:20px;display:flex;justify-content:center;align-items:center;color:#c27aa0;font-size:1rem;text-align:center;padding:12px;">
+                        A beautiful birthday message is waiting inside
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cardInside" class="letter-card hidden" style="background:transparent;border:none;box-shadow:none;padding:0;">
+            <div style="display:flex;min-height:520px;width:100%;border-radius:28px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.15);">
+                <div style="flex:1.5;background:linear-gradient(135deg,#fff0f7,#ffe0eb);padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:2px solid rgba(255,255,255,.7);">
+                    <div style="font-size:2.5rem;color:#000;">Happy Birthday Aboudi</div>
+                    <div style="font-size:3rem;margin-top:12px;">🤍</div>
+                </div>
+                <div style="flex:1;background:#fffdfd;padding:20px;display:flex;align-items:center;">
+                    <div class="letter" style="margin:0;height:100%;overflow:auto;background:transparent;box-shadow:none;padding:0;border-radius:0;">
+                       Happiest birthday to the most special person in my life. I hope today reminds you of how loved you are and how much you mean to me.<br><br>
+
+                    From the day i met you i've realised 
+                    قد ايش انت نعمه جتني من ربي واحمد الله عليك كل يوم  وكيف وجودك يا عبود غير فيني واجد  
+                    علمتني شلون اصير قويه 
+                    علمتني كيف احب نفسي وكيف اهتم بنفسي ووقفت معي وانا مبسوطه وانا زعلانه وانا اهاوشك واسفل فيك  ومهما صار بينا عمري ما انسى هالشي 
+                    عمري ماراح انسى كيف انك جيتني كانك هديه من ربي وقت ضيقتي وقت تعبي وانكساري
+                    اسعدتني وساعدتني وكنت كانك النور الي بنهاية الظلام
+                    لو وش ما اسوي ياقلبي ماراح اقدر اشكرك على كل هذا 
+                    بس اني لو ينعاد فيني العمر مليون مره
+                    بقعد احاول اشكرك ولو ماكفى الكلام 
+                    اعطيك كل ما فيني روحي و عمري 
+                    بس عشان ابين غلاتك بقلبي
+                     عمري مابي اخسرك و ماتوقع يجي اليوم الي احب  اي احد كثر ما احبك 
+                     او انه احد ياخذ مكانك بقلبي 
+                     الله يسعدك دنيا واخره و الله لا يحرمني منك ولا من قلبك الابيض 
+                    Thank you for every smile, every memory, every late-night conversation, and every moment you have made my life brighter. <br><br>
+
+                    I am so lucky that I met you, and I cannot wait to spend even more days, memories, and birthdays with you.<br><br>
+
+                    I love you more than words can explain.<br><br>
+
+                    Forever yours، meme ♡
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{
+    // Populate days
+    const daySelect = document.getElementById('birthDay');
+    for(let i=1;i<=31;i++){
+        const option=document.createElement('option');
+        option.value=i;
+        option.textContent=i;
+        daySelect.appendChild(option);
+    }
+
+    // Floating hearts and cakes
+    for(let i=0;i<30;i++){
+        const item=document.createElement('div');
+        item.className='floating';
+        item.innerHTML=Math.random()>.5?'🤍':'🎂';
+        item.style.left=Math.random()*100+'vw';
+        item.style.fontSize=(18+Math.random()*18)+'px';
+        item.style.animationDuration=(8+Math.random()*8)+'s';
+        item.style.animationDelay=Math.random()*5+'s';
+        document.body.appendChild(item);
+    }
+
+    // Unlock button with birthdate check
+    document.getElementById('unlockBtn').addEventListener('click',()=>{
+        const day = document.getElementById('birthDay').value;
+        const month = document.getElementById('birthMonth').value;
+        if(day=='7' && month=='April'){
+            document.getElementById('lockSection').classList.add('hidden');
+            document.getElementById('cakeSection').classList.remove('hidden');
+
+            const candles=document.querySelectorAll('.candle');
+            const flames=document.querySelectorAll('.flame');
+
+            candles.forEach((candle,index)=>{
+                setTimeout(()=>{
+                    candle.style.opacity='1';
+                    flames[index].style.opacity='1';
+                }, index*700);
+            });
+        } else {
+            alert('Wrong birthdate!');
+        }
+    });
+
+    // Blow candles button
+    document.getElementById('blowBtn').addEventListener('click',()=>{
+        document.getElementById('song').play();
+        document.querySelectorAll('.flame').forEach((flame,index)=>{
+            setTimeout(()=>{ flame.style.opacity='0'; }, index*300);
+        });
+
+        setTimeout(()=>{
+            document.getElementById('cakeSection').classList.add('hidden');
+            document.getElementById('storySection').classList.remove('hidden');
+        },1800);
+    });
+
+    // Letter button
+    document.getElementById('letterBtn').addEventListener('click',()=>{
+        document.getElementById('storySection').classList.add('hidden');
+        document.getElementById('letterSection').classList.remove('hidden');
+    });
+
+    // Card flip
+    document.getElementById('cardFront').addEventListener('click',()=>{
+        document.getElementById('cardFront').classList.add('hidden');
+        document.getElementById('cardInside').classList.remove('hidden');
+    });
+
+    // Time since met
+    const metDate = new Date('2023-03-16T00:00:00');
+    function updateTimeSinceMet(){
+        const now = new Date();
+        const diff = now - metDate;
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / (60*60*24));
+        const hours = Math.floor((totalSeconds % (60*60*24)) / (60*60));
+        const minutes = Math.floor((totalSeconds % (60*60)) / 60);
+        const seconds = totalSeconds % 60;
+
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+        document.getElementById('seconds').textContent = seconds;
+    }
+
+    updateTimeSinceMet();
+    setInterval(updateTimeSinceMet,1000);
+});
+</script>
